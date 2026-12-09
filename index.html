@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>¡Feliz cumpleaños!</title>
+  <meta name="description" content="Página de cumpleaños kawaii con una carta secreta y tres minijuegos">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="welcome center" id="giftScreen">
+
+    <h1 id="giftTitle">¡Tienes un regalo!</h1>
+    <button class="gift" id="openGift" aria-label="Abrir el regalo">🎁</button>
+    <p class="hint">toca para abrir</p>
+  </main>
+
+  <main class="book" id="book" hidden>
+    <div class="tape"></div>
+    <header>
+      <span class="stk s1">⭐</span><span class="stk s2">🍓</span><span class="stk s3">🎀</span>
+
+      <h1 id="ttl">¡Feliz cumpleaños!</h1>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-p="p1"><b>💌</b> Mensaje</button>
+      <button role="tab" aria-selected="false" data-p="p2"><b>🃏</b> Memoria</button>
+      <button role="tab" aria-selected="false" data-p="p3"><b>🎀</b> Atrapa</button>
+      <button role="tab" aria-selected="false" data-p="p4"><b>🎂</b> Pastel</button>
+    </div>
+
+    <section class="panel" id="p1">
+      <h2 id="head2">Tu mensaje secreto</h2>
+      <div class="chips"><span class="chip" id="prog"></span></div>
+      <div id="slots"></div>
+      <p class="sign" id="sign" hidden></p>
+      <p class="hint" id="gameHint">Completa cada minijuego para abrir una nota =D</p>
+      <div class="center" id="secretArea" hidden>
+        <button class="btn" id="secretButton" aria-expanded="false">Abrir nota secreta (disclaimer)</button>
+        <div class="slot open secret-note" id="secretNote" aria-label="Espacio para la nota secreta" hidden></div>
+      </div>
+    </section>
+
+    <section class="panel" id="p2" hidden>
+      <h2>Juego de memoria</h2>
+      <p class="hint">Encuentra los 8 pares para abrir la nota 1.</p>
+      <div class="chips">
+        <span class="chip">Intentos: <span id="moves">0</span></span>
+        <span class="chip">Pares: <span id="pairs">0</span>/8</span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="center"><button class="btn" id="reset">Reiniciar</button></p>
+      <p class="note" id="win"></p>
+    </section>
+
+    <section class="panel" id="p3" hidden>
+      <h2>Atrapa los regalitos</h2>
+      <div class="chips">
+        <span class="chip">Puntos: <span id="score">0</span></span>
+        <span class="chip">Tiempo: <span id="time">20</span></span>
+      </div>
+      <div class="sky" id="sky">
+        <div class="msg" id="skyMsg">
+          <span>Consigue 10 puntos para abrir la nota 2. Los brócolis 🥦 restan.</span>
+          <button class="btn" id="start">Jugar</button>
+        </div>
+      </div>
+      <p class="note" id="best"></p>
+    </section>
+
+    <section class="panel center" id="p4" hidden>
+      <h2>El pastel</h2>
+      <p class="hint">Enciende las 5 velitas y sopla para pedir un deseo. Así abres la nota 3.</p>
+      <div class="candles" id="candles"></div>
+      <div class="cakebase"></div>
+      <p><button class="btn" id="blow" disabled>Soplar 💨</button></p>
+      <p class="note" id="cakeMsg"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
